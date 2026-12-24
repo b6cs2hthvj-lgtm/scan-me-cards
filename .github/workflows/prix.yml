@@ -1,0 +1,30 @@
+name: Prix du jour
+on:
+  schedule: # heures UTC ; Cardmarket publie vers 2 h 45 (heure de Paris). Le deuxième passage rattrape un raté du premier.
+    - cron: '23 3 * * *'
+    - cron: '41 9 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: prix
+jobs:
+  prix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
+        with: { ref: gh-pages, path: site }
+      - run: node maj-prix.mjs site
+      - name: Mettre le site à jour
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          cd site
+          if git diff --quiet -- prix.json; then echo 'Aucun changement'; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add prix.json
+          git commit -m 'Prix du jour'
+          git push origin gh-pages
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || echo 'Le site se reconstruit déjà'
