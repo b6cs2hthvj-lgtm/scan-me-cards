@@ -6,7 +6,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--nuit);color:var(
 button,input{font:inherit;color:inherit}button{border:0;padding:0;background:none;cursor:pointer;touch-action:manipulation}a{color:inherit}:focus-visible{outline:3px solid #ff5a1f;outline-offset:2px}
 svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 #vue{position:relative;height:100dvh;max-width:620px;margin:auto;background:var(--nuit);overflow:hidden}
-#video,#image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#cadres{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#video,#direct,#image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#video[hidden]~#direct{display:none}#cadres{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #cadres polygon{fill:none;stroke-width:3;stroke:#fff8}#cadres .sure{stroke:#fff;stroke-width:4}#cadres .floue{stroke:#ff5a1f;stroke-dasharray:9 7;stroke-width:4}
 #etiquettes button{position:absolute;transform:translate(-50%,-100%);min-height:44px;padding:0 12px;border-radius:10px;background:var(--nuit);color:#fff;font:800 26px/44px var(--gros);white-space:nowrap}#etiquettes .petit{font-size:17px}
 #viseur{position:absolute;left:50%;top:44%;width:min(74vw,calc(56dvh*.716));aspect-ratio:63/88;transform:translate(-50%,-50%);pointer-events:none}
